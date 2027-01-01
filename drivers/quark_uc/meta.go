@@ -12,7 +12,7 @@ type Addition struct {
 	OrderDirection        string `json:"order_direction" type:"select" options:"asc,desc" default:"asc"`
 	UseTransCodingAddress bool   `json:"use_transcoding_address" help:"You can watch the transcoded video and support 302 redirection" required:"true" default:"false"`
 	OnlyListVideoFile     bool   `json:"only_list_video_file" default:"false"`
-	DownloadConcurrency   int    `json:"download_concurrency" default:"8" help:"夸克及 UC 下载并发数 1-16，默认 8"`
+	DownloadConcurrency   int    `json:"download_concurrency" default:"6" help:"夸克及 UC 下载并发数 1-16，默认 6"`
 	DownloadPartMB        int    `json:"download_part_mb" default:"4" help:"夸克及 UC 分块大小 1-16 MiB，默认 4"`
 	AdditionVersion       int
 }

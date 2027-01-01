@@ -367,7 +367,7 @@ func (d *QuarkOrUC) downloadSettings() (int, int) {
 
 	n, p := d.DownloadConcurrency, d.DownloadPartMB
 	if n < 1 || n > 16 {
-		n = 8
+		n = 6
 	}
 	if p < 1 || p > 16 {
 		p = 4
