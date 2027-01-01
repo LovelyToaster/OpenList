@@ -156,11 +156,12 @@ func (d *QuarkOrUC) getTranscodingLink(file model.Obj) (*model.Link, error) {
 
 	for _, info := range resp.Data.VideoList {
 		if info.VideoInfo.URL != "" {
+			concurrency, part := d.downloadSettings()
 			return &model.Link{
 				URL:           info.VideoInfo.URL,
 				ContentLength: info.VideoInfo.Size,
-				Concurrency:   3,
-				PartSize:      10 * utils.MB,
+				Concurrency:   concurrency,
+				PartSize:      part,
 			}, nil
 		}
 	}
@@ -363,9 +364,7 @@ func (d *QuarkOrUC) memberInfo(ctx context.Context) (*MemberResp, error) {
 }
 
 func (d *QuarkOrUC) downloadSettings() (int, int) {
-	if d.config.Name != "Quark" {
-		return 3, 10 * utils.MB
-	}
+
 	n, p := d.DownloadConcurrency, d.DownloadPartMB
 	if n < 1 || n > 16 {
 		n = 8

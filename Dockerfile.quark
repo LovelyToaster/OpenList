@@ -1,2 +1,3 @@
-FROM openlistteam/openlist:v4.2.9
+FROM openlistteam/openlist@sha256:897563beb674e7ad04edff14b0037dc8443ca3978570614005519df7eae06434
 COPY --chmod=755 openlist /opt/openlist/openlist
+
