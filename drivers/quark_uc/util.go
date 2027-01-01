@@ -124,6 +124,7 @@ func (d *QuarkOrUC) getDownloadLink(file model.Obj) (*model.Link, error) {
 		return nil, err
 	}
 
+	concurrency, part := d.downloadSettings()
 	return &model.Link{
 		URL: resp.Data[0].DownloadUrl,
 		Header: http.Header{
@@ -131,8 +132,8 @@ func (d *QuarkOrUC) getDownloadLink(file model.Obj) (*model.Link, error) {
 			"Referer":    []string{d.conf.referer},
 			"User-Agent": []string{ua},
 		},
-		Concurrency: 3,
-		PartSize:    10 * utils.MB,
+		Concurrency: concurrency,
+		PartSize:    part,
 	}, nil
 }
 
@@ -359,4 +360,18 @@ func (d *QuarkOrUC) memberInfo(ctx context.Context) (*MemberResp, error) {
 		return nil, err
 	}
 	return &resp, nil
+}
+
+func (d *QuarkOrUC) downloadSettings() (int, int) {
+	if d.config.Name != "Quark" {
+		return 3, 10 * utils.MB
+	}
+	n, p := d.DownloadConcurrency, d.DownloadPartMB
+	if n < 1 || n > 16 {
+		n = 8
+	}
+	if p < 1 || p > 16 {
+		p = 4
+	}
+	return n, p * utils.MB
 }

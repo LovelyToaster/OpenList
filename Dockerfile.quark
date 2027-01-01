@@ -1,0 +1,2 @@
+FROM openlistteam/openlist:v4.2.9
+COPY --chmod=755 openlist /opt/openlist/openlist
